@@ -1,0 +1,5 @@
+include LICENSE
+recursive-include native *.hpp *.cpp CMakeLists.txt
+recursive-include examples *.py
+recursive-include tests *.py
+recursive-include experiments *.json

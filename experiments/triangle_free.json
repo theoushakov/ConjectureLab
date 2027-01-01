@@ -1,0 +1,63 @@
+{
+  "experiment": "graphs",
+  "size": 5,
+  "cols": 3,
+  "symmetry_reduced": true,
+  "budget": null,
+  "status": "found",
+  "examined": 14,
+  "checked": 6,
+  "reduction_checks": 11,
+  "original": {
+    "type": "graph",
+    "vertices": 5,
+    "edges": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "counterexample": {
+    "type": "graph",
+    "vertices": 5,
+    "edges": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  }
+}

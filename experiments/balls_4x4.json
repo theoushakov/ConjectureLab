@@ -1,0 +1,13 @@
+{
+  "experiment": "balls",
+  "size": 4,
+  "cols": 4,
+  "symmetry_reduced": true,
+  "budget": null,
+  "status": "exhausted",
+  "examined": 43,
+  "checked": 43,
+  "reduction_checks": 0,
+  "original": null,
+  "counterexample": null
+}

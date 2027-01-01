@@ -1,0 +1,51 @@
+{
+  "experiment": "matrices",
+  "size": 3,
+  "cols": 3,
+  "symmetry_reduced": true,
+  "budget": null,
+  "status": "found",
+  "examined": 17,
+  "checked": 1,
+  "reduction_checks": 5,
+  "original": {
+    "type": "binary_matrix",
+    "values": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "counterexample": {
+    "type": "binary_matrix",
+    "values": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  }
+}

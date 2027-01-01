@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e .
+      - run: python -m unittest discover -s tests -v
+      - run: python -m conjecturelab balls --size 3 --cols 3
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e . pybind11
+      - run: cmake -S native -B build/native -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"
+      - run: cmake --build build/native --config Release
+      - run: cmake --install build/native --config Release --prefix "$PWD/src"
+      - run: python -c "from conjecturelab import _native; assert _native.exact_cover64(4, [3, 12]) == [0, 1]"
+      - run: python -m unittest discover -s tests -v
+      - run: g++ -std=c++20 -O2 native/test_exact_cover.cpp -o /tmp/test_exact_cover && /tmp/test_exact_cover
